@@ -29,7 +29,8 @@ onMounted(async () => {
 
     <ul v-else>
       <li v-for="vehiculo in vehiculos">
-        
+        <strong>{{ vehiculo.placa }} - {{ vehiculo.propietario }} - {{ vehiculo.marca }}</strong> - 
+        {{ vehiculo.valorCOmercial }} - {{ vehiculo.impuesto }} - {{ vehiculo.codigo }}
       </li>
     </ul>
   </main>
