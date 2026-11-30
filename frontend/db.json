@@ -1,0 +1,11 @@
+{
+    "vehiculo":{
+        "placa": "ABC-123",
+        "propietario": "Ana Perez",
+        "marca": "audi",
+        "fabricacion": 2009,
+        "valorComercial": 10000,
+        "impuesto": 245.00,
+        "codigo": "ABC99"
+    }
+}
