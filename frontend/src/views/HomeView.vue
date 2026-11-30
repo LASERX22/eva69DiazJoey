@@ -1,9 +1,18 @@
 <script setup>
 import { onMounted, ref } from 'vue';
-import { getVehiculos } from '@/services/vehiculoService';
+import { getVehiculos, postVehiculo } from '@/services/vehiculoService';
 const vehiculos = ref([])
 const error = ref(Null)
 const loading = ref(false)
+
+const placa = ref('')
+const propietario = ref('')
+const marca = ref('')
+const fabricacion = 0
+const valorComercial = 0
+const impuesto = if(fabricacion < 2010){
+  
+} valorComercial + (valorComercial * 0.025)
 
 onMounted(async () => {
   loading.value = true
@@ -15,6 +24,16 @@ onMounted(async () => {
     loading.value = false
   }
 })
+
+async function cargar() {
+  if( !placa.value.trim() || !propietario.value.trim() || !marca.value.trim() || (fabricacion !==0 && fabricacion.lenght !== 4) || valorComercial.value || impuesto.value.trim() || codigo.value.trim()) return
+
+  try {
+    const nuevo = await postVehiculo()
+  } catch (e) {
+    error.value = e.message
+  }
+}
 </script>
 
 <template>
